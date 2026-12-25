@@ -1,38 +1,55 @@
-# Vesuvius Challenge entry
+# Vesuvius Challenge: catalog fix and Apple Silicon notes
 
-A solo attempt at the [Vesuvius Challenge](https://scrollprize.org): reading the
+Work towards the [Vesuvius Challenge](https://scrollprize.org), which reads the
 carbonised Herculaneum scrolls from micro-CT without opening them.
 
-## Goal
+## Start here: 27 scans the catalog cannot open
 
-Win the **PHerc. Paris. 4 Title Prize ($50,000)** by **25 June 2027**, and
-submit a **Progress Prize** entry every month along the way.
+On 26 December 2026, 27 of the 104 scans in the open-data catalog failed to open
+through `vc_reader`, the Vesuvius Challenge's data library. They include all 10
+alternate volumes for the 2027 Grand Prize. A small patch fixes all 27.
 
-The First Letters Prize, the original target, closed on 25 December 2026.
+| | villa main `54e1f07ad` | With the patch |
+|---|---|---|
+| Scans that fail to open | 27 | 0 |
+| Grand Prize alternates that fail | 10 of 10 | 0 of 10 |
 
-## Status
+The patch, a script that reproduces the failure on the live catalog, and its output
+before and after are in
+[`evidence/vcd3d-only-volumes/`](evidence/vcd3d-only-volumes/).
 
-Phase 0: environment and ground truth. No models have been trained.
-
-## Layout
+## Also here
 
 | Path | Contents |
 |---|---|
-| `src/` | Library code |
-| `scripts/` | Runnable scripts |
-| `docs/SETUP_LOG.md` | Every break in the documented macOS setup, with cause and fix |
-| `docs/MPS_NOTES.md` | Measured PyTorch MPS op support |
-| `manifests/training_regions.json` | Audit record of all data touched in training |
-| `notebooks/` | Notebooks, committed with outputs cleared |
-| `predictions/`, `outputs/` | Local only, never committed |
+| [`docs/SETUP_LOG.md`](docs/SETUP_LOG.md) | What broke in the documented setup on macOS, with causes and fixes |
+| [`docs/MPS_NOTES.md`](docs/MPS_NOTES.md) | Measured speed and accuracy of 3D convolutions, ink inference and fine-tuning on an Apple GPU |
+| [`docs/PARIS4_RECON.md`](docs/PARIS4_RECON.md) | Survey of the 82 published segments of PHerc. Paris 4 |
+| [`scripts/list_catalog.py`](scripts/list_catalog.py) | Lists every published scan, resolution and segment at runtime |
+| [`scripts/mps_op_probe.py`](scripts/mps_op_probe.py) | Checks which 3D operations run natively on an Apple GPU |
+| [`scripts/mps_grad_parity.py`](scripts/mps_grad_parity.py) | Compares gradients of villa's Apple GPU convolutions with torch's |
+| [`manifests/training_regions.json`](manifests/training_regions.json) | Record of scroll data used. No model has been trained yet |
+
+## Setup
+
+Python 3.14 on macOS. `docs/SETUP_LOG.md` lists the Homebrew packages `vc_reader`
+needs. Then:
+
+```sh
+pip install -r requirements.txt
+pip install "vc-reader @ git+https://github.com/ScrollPrize/villa.git#subdirectory=vc_reader" \
+    --config-settings=cmake.define.VC_READER_ENABLE_CUDA=OFF
+python scripts/list_catalog.py PHerc0125
+```
 
 ## Recovered text
 
-Recovered text, and the code that produced it, is not published here without
-written approval from the Vesuvius Challenge. Image files are git-ignored
-across the whole repository for that reason.
+Recovered text, and the code that produced it, is not published here without written
+approval from the Vesuvius Challenge. Image files are git-ignored for that reason.
 
-## Data
+## Licence and data
 
-Scroll data is CC BY-NC 4.0; Scrolls 1–4 and Fragments 1–6 fall under stricter
-EduceLab terms. No scroll data is stored in this repository.
+Code is MIT. No scroll data is stored here. Measurements are derived from Vesuvius
+Challenge open data, CC BY-NC 4.0. PHerc. Paris 4 is part of EduceLab-Scrolls:
+Parsons et al. (2023), *EduceLab-Scrolls: Verifiable Recovery of Text from Herculaneum
+Papyri using X-ray CT*, [arXiv:2304.02084](https://arxiv.org/abs/2304.02084).

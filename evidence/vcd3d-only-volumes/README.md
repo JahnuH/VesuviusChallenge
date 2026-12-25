@@ -31,6 +31,26 @@ The catalog does not point to it.
 | `after.txt` | Its output with the patch |
 | `fix.patch` | The patch and its tests |
 
+To run it, install `vc_reader` from villa main or from the patched checkout, then:
+
+```sh
+python reproduce.py /path/to/villa
+```
+
+## Limits
+
+- The compressed copies of the 69 volumes published in both formats now report grid
+  level 0. Before, it was unset.
+- PHerc0125's compressed volume has 8 resolution levels, but `at_resolution` still
+  offers only 6. The patch does not change that.
+- Compressed surface-prediction and 3D-ink files are still not recognised.
+- The two unit tests in the patch use small made-up catalogs. `reproduce.py` is the
+  check on real scans.
+- Not tested on Linux, with CUDA, or in VC3D.
+- The December volumes are about 0.3% longer in z than the originals
+  ([villa #3139](https://github.com/ScrollPrize/villa/issues/3139)), so existing meshes
+  need a transform before they line up.
+
 Run on macOS 27.3 (Apple M5 Max), Python 3.14.11, numpy 2.5.5. `fix.patch`
 applies to villa, which is MIT licensed. Scan data: Vesuvius Challenge open data,
 CC BY-NC 4.0.
