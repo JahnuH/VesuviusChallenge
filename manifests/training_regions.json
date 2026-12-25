@@ -1,0 +1,5 @@
+{
+  "description": "Every volume, segment and coordinate range touched during training. Required for prize audit. Append an entry before each training run; never edit past entries.",
+  "reserved_region_rule": "For prize volumes the top z-third is reserved and must never be trained on.",
+  "training_runs": []
+}

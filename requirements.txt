@@ -1,0 +1,3 @@
+# MPS work needs torch >= 2.14. Exact versions are pinned so results stay comparable.
+torch==2.16.0
+numpy==2.5.5

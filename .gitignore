@@ -1,0 +1,65 @@
+# ---------------------------------------------------------------------------
+# RECOVERED TEXT: MUST NEVER BE COMMITTED
+#
+# The Vesuvius Challenge data terms forbid publishing recovered text, or the
+# code that produced it, outside their Discord without written approval.
+# Breaking this disqualifies the entry.
+#
+# These rules were in place before the first commit so that nothing can sit in
+# git history. Do not relax them and do not `git add -f` around them.
+# ---------------------------------------------------------------------------
+predictions/
+outputs/
+
+# Any rendered image, anywhere in the tree: an ink render saved to the wrong
+# folder is exactly the leak we are guarding against. Case-insensitive globs
+# because macOS filesystems usually are. If a harmless figure (e.g. a timing
+# chart) is ever needed, add an exception for that one exact path after
+# looking at the image.
+*.[pP][nN][gG]
+*.[jJ][pP][gG]
+*.[jJ][pP][eE][gG]
+*.[tT][iI][fF]
+*.[tT][iI][fF][fF]
+*.[wW][eE][bB][pP]
+*.[gG][iI][fF]
+*.[bB][mM][pP]
+*.[sS][vV][gG]
+*.[pP][dD][fF]
+*.[mM][pP]4
+*.[mM][oO][vV]
+
+# Notebooks embed rendered images in their output cells, so an executed
+# notebook can leak text even though image files are ignored. Clear outputs
+# before committing. Checkpoints keep the outputs, so never commit those.
+.ipynb_checkpoints/
+
+# --- Scroll data and caches (CC BY-NC / EduceLab terms; also huge) ---------
+data/
+cache/
+.cache/
+*.zarr/
+*.npy
+*.npz
+
+# --- Model weights: released on Hugging Face, not through git --------------
+*.pt
+*.pth
+*.ckpt
+*.safetensors
+
+# --- Python / build --------------------------------------------------------
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+*.egg-info/
+build/
+dist/
+.pytest_cache/
+.ruff_cache/
+
+# --- Local -----------------------------------------------------------------
+.DS_Store
+.env
+.env.*
