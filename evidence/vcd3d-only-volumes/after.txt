@@ -1,0 +1,36 @@
+104 published volumes: 69 in both formats, 8 plain only, 27 .vcd3d.zarr only
+volume.source fails: 0
+Grand Prize alternates that fail: 0 of 10
+volumes resolved to the wrong format: 0 []
+
+Reading a 64-voxel crop of level 3 through volume.level(3).open():
+  PHerc0009B   20261223152530  by URL: (64, 64, 64) mean   92.0   catalog: identical
+  PHerc0125    20261223220532  by URL: (64, 64, 64) mean  101.5   catalog: identical
+  PHerc0139    20261223220525  by URL: (64, 64, 64) mean   58.4   catalog: identical
+  PHerc0175B   20261223152650  by URL: (64, 64, 64) mean  108.8   catalog: identical
+  PHerc0191    20261223220531  by URL: (64, 64, 64) mean   93.3   catalog: identical
+  PHerc0211    20261223201402  by URL: (64, 64, 64) mean  107.5   catalog: identical
+  PHerc0257    20261223202814  by URL: (64, 64, 64) mean   93.2   catalog: identical
+  PHerc0268    20261223214137  by URL: (64, 64, 64) mean  110.8   catalog: identical
+  PHerc0343    20261223155043  by URL: (64, 64, 64) mean   89.7   catalog: identical
+  PHerc0343P   20261223151716  by URL: (64, 64, 64) mean    0.2   catalog: identical
+  PHerc0358    20261223203033  by URL: (64, 64, 64) mean   96.1   catalog: identical
+  PHerc0483A   20261223153213  by URL: (64, 64, 64) mean  104.0   catalog: identical
+  PHerc0490A   20261223153121  by URL: (64, 64, 64) mean  113.7   catalog: identical
+  PHerc0490B   20261223160523  by URL: (64, 64, 64) mean  107.7   catalog: identical
+  PHerc0525    20261223084929  by URL: (64, 64, 64) mean   86.7   catalog: identical
+  PHerc0608p   20261222180727  by URL: (64, 64, 64) mean  109.1   catalog: identical
+  PHerc0813    20261223203449  by URL: (64, 64, 64) mean  101.2   catalog: identical
+  PHerc0814    20261223201937  by URL: (64, 64, 64) mean   93.6   catalog: identical
+  PHerc1203    20261223201356  by URL: (64, 64, 64) mean   81.6   catalog: identical
+  PHerc1218    20261223210333  by URL: (64, 64, 64) mean   99.9   catalog: identical
+  PHerc1447    20261223111419  by URL: (64, 64, 64) mean   87.3   catalog: identical
+  PHerc1447    20261223155235  by URL: (64, 64, 64) mean   84.1   catalog: identical
+  PHerc1482p   20261223084738  by URL: (64, 64, 64) mean    0.0   catalog: identical
+  PHerc1585p   20261223084857  by URL: (64, 64, 64) mean   30.0   catalog: identical
+  PHerc1592p   20261223090132  by URL: (64, 64, 64) mean    0.0   catalog: identical
+  PHerc1756p   20261223124147  by URL: (64, 64, 64) mean   83.3   catalog: identical
+  cass94snumero 20261223085728  by URL: (64, 64, 64) mean   81.8   catalog: identical
+
+left out of at_resolution(own voxel size): 0 of 27
+RESULT: PASS

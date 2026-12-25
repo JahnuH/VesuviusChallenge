@@ -74,11 +74,13 @@ File "scripts/list_catalog.py", line 30:  url = v.source.storage.location
 vc_reader.errors.NotFoundError: criteria: 0 matches; candidates: []
 ```
 
-**Cause:** 27 catalog volumes, all with IDs dated 22-23 December 2026, are
-published only as `.vcd3d.zarr` (catalog type `ome-zarr-vcd3d`). vc_reader
-looks up a volume's data under the types `zarr`, `zarr3`, `volume_zarr`,
-`omezarr` and `ome-zarr` (`vc_reader/src/cpp/catalog.cpp:1002`), so it finds
-nothing. The data itself is fine: `open_group` and `open_zarr` read it.
+**Cause** (corrected 2026-12-26; the first version of this entry blamed
+`preferredVolumeArtifact` in `catalog.cpp`, which in fact falls back to any
+zarr): 27 catalog volumes, dated 22-23 December 2026, are published only as
+`.vcd3d.zarr` (catalog type `ome-zarr-vcd3d`). `adapt()` and `assetKind()` in
+`vc_reader/src/cpp/browsing.cpp` accept only `ome-zarr` as a volume's CT image,
+so these volumes have none. The data itself is fine: `open_group` and
+`open_zarr` read it.
 
 On `PHerc0125/20261223220532`, vc_reader 0.1.0 at villa `54e1f07ad`:
 
@@ -90,4 +92,19 @@ On `PHerc0125/20261223220532`, vc_reader 0.1.0 at villa `54e1f07ad`:
 
 **Workaround:** take the URL from `v.artifacts`, as `location()` does in
 `scripts/list_catalog.py`. **Upstream:** not fixed on villa main as of
-2026-12-25, and issue and PR searches found no report. Candidate PR.
+2026-12-25, and issue and PR searches found no report. A patch, tests and
+before/after output are in `evidence/vcd3d-only-volumes/`.
+
+## Break 3: vc_reader's native test build fails with Apple clang (2026-12-26)
+
+`cmake -DVC_READER_BUILD_NATIVE_TESTS=ON`, then a full build:
+
+```
+benchmarks/cache_contention.cpp:86:33: error: no matching function for call to 'max'
+  count.overshoot=std::max(count.overshoot,bytes>budget?bytes-budget:0);
+```
+
+**Cause:** `std::max` gets two different integer types, `uint64_t` (`unsigned
+long long` on macOS) and `size_t` (`unsigned long`). On Linux they are the same
+type. **Workaround:** build only the test targets needed, for example
+`--target test_native_sources`. **Upstream:** not fixed or reported by us.

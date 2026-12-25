@@ -1,0 +1,157 @@
+diff --git a/vc_reader/include/vc_reader/catalog.hpp b/vc_reader/include/vc_reader/catalog.hpp
+index 5780e6775..4913967d8 100644
+--- a/vc_reader/include/vc_reader/catalog.hpp
++++ b/vc_reader/include/vc_reader/catalog.hpp
+@@ -21,6 +21,7 @@ namespace artifact_type {
+ inline constexpr const char* photo = "photo";
+ inline constexpr const char* photoMask = "photo-mask";
+ inline constexpr const char* omeZarr = "ome-zarr";
++inline constexpr const char* omeZarrVcd3d = "ome-zarr-vcd3d";
+ inline constexpr const char* surfacePredictionZarr = "surface-prediction-zarr";
+ inline constexpr const char* normalGrids = "normal-grids";
+ inline constexpr const char* lasagna = "lasagna";
+diff --git a/vc_reader/src/cpp/browsing.cpp b/vc_reader/src/cpp/browsing.cpp
+index 65f568451..b759d166e 100644
+--- a/vc_reader/src/cpp/browsing.cpp
++++ b/vc_reader/src/cpp/browsing.cpp
+@@ -98,13 +98,24 @@ struct Owner {
+     const OpenDataSegment* segment = nullptr;
+ };
+ 
++// A volume's CT image: its ome-zarr, or the vc-delta3d copy when no plain one is published.
++// At most one format qualifies, because Volume::source() needs a single match.
++bool isVolumeImage(const Owner& owner, const OpenDataArtifact& artifact)
++{
++    if (owner.kind != "volume") return false;
++    if (artifact.type == artifact_type::omeZarr) return true;
++    return artifact.type == artifact_type::omeZarrVcd3d &&
++           std::none_of(owner.artifacts->begin(), owner.artifacts->end(), [](const auto& other) { return other.type == artifact_type::omeZarr; });
++}
++
+ Source adapt(const OpenDataSample& sample, const Owner& owner, const OpenDataArtifact& artifact, const std::string& identifier,
+              const std::string& ownerKey, const std::string& snapshot)
+ {
+     Source source;
+     source.id = identifier;
+     source.storage = storageOf(artifact);
+-    source.derived = owner.kind == "volume" && artifact.type != artifact_type::omeZarr;
++    const bool volumeImage = isVolumeImage(owner, artifact);
++    source.derived = owner.kind == "volume" && !volumeImage;
+     const auto volumeRegistration = [&](const std::string& volume, const std::string& origin) {
+         VolumeRegistration registration;
+         registration.sampleId = sample.id;
+@@ -114,10 +125,10 @@ Source adapt(const OpenDataSample& sample, const Owner& owner, const OpenDataArt
+     };
+     if (owner.kind == "volume") {
+         source.registration = volumeRegistration(owner.id, "catalog");
+-        if (artifact.type == artifact_type::omeZarr || artifact.type == artifact_type::surfacePredictionZarr || artifact.type == artifact_type::inkDetection3dZarr) {
++        if (volumeImage || artifact.type == artifact_type::surfacePredictionZarr || artifact.type == artifact_type::inkDetection3dZarr) {
+             source.storage.format = "zarr";
+             source.storage.pyramid = true;
+-            source.role = artifact.type == artifact_type::omeZarr ? "image" : "scalar";
++            source.role = volumeImage ? "image" : "scalar";
+             source.axes = std::vector<std::string>{"z", "y", "x"};
+             auto registration = volumeRegistration(owner.id, "catalog-fallback");
+             if (const auto grid = artifact.gridLevel())
+@@ -196,9 +207,9 @@ Source adapt(const OpenDataSample& sample, const Owner& owner, const OpenDataArt
+     return finished(std::move(source));
+ }
+ 
+-std::string assetKind(const Source& source, const std::string& ownerKind, const std::string& type)
++std::string assetKind(const Source& source, bool volumeImage, const std::string& type)
+ {
+-    if (ownerKind == "volume" && type == artifact_type::omeZarr) return "volume";
++    if (volumeImage) return "volume";
+     if (type == artifact_type::inkLabels) return "label";
+     if (type == artifact_type::layersZarr || type == artifact_type::layersTif || type == artifact_type::alphaRender || type == artifact_type::alphaRenderDownsampled) return "image";
+     if (type.starts_with("tifxyz") || type.starts_with("obj") || type == artifact_type::umbilicus || type == artifact_type::fiberlets) return "geometry";
+@@ -365,7 +376,7 @@ RelationshipIndex::RelationshipIndex(std::shared_ptr<const OpenDataManifest> man
+             for (std::size_t position = 0; position < owner.artifacts->size(); ++position) {
+                 const auto& artifact = (*owner.artifacts)[position];
+                 auto source = adapt(*sample, owner, artifact, artifactIdOf(artifact, ownerKey, position, snapshot), ownerKey, snapshot);
+-                auto kind = assetKind(source, owner.kind, artifact.type);
++                auto kind = assetKind(source, isVolumeImage(owner, artifact), artifact.type);
+                 std::optional<std::string> volume = owner.kind == "volume" ? std::optional(owner.id) : artifact.targetVolumeId;
+                 std::optional<std::string> segment = owner.kind == "segment" ? std::optional(owner.id) : std::nullopt;
+                 add(std::move(source), std::move(kind), sample->id, std::move(volume), std::move(segment));
+diff --git a/vc_reader/src/cpp/catalog.cpp b/vc_reader/src/cpp/catalog.cpp
+index c9d0761f8..c5d35082d 100644
+--- a/vc_reader/src/cpp/catalog.cpp
++++ b/vc_reader/src/cpp/catalog.cpp
+@@ -741,7 +741,7 @@ std::optional<OpenDataVolumeView> OpenDataManifest::volumeAt(std::string_view ur
+ 
+ std::optional<int> OpenDataArtifact::gridLevel() const
+ {
+-    if (type == artifact_type::omeZarr || type == artifact_type::inkDetection3dZarr) return 0;
++    if (type == artifact_type::omeZarr || type == artifact_type::omeZarrVcd3d || type == artifact_type::inkDetection3dZarr) return 0;
+     if (type == artifact_type::surfacePredictionZarr) return sourceCoordinateLevel;
+     return std::nullopt;
+ }
+diff --git a/vc_reader/src/cpp/catalog_bindings.cpp b/vc_reader/src/cpp/catalog_bindings.cpp
+index d131a6faa..6b1625957 100644
+--- a/vc_reader/src/cpp/catalog_bindings.cpp
++++ b/vc_reader/src/cpp/catalog_bindings.cpp
+@@ -801,6 +801,7 @@ NB_MODULE(_catalog, m) {
+         .def_prop_ro_static("PHOTO", [](nb::handle) { return artifact_type::photo; })
+         .def_prop_ro_static("PHOTO_MASK", [](nb::handle) { return artifact_type::photoMask; })
+         .def_prop_ro_static("OME_ZARR", [](nb::handle) { return artifact_type::omeZarr; })
++        .def_prop_ro_static("OME_ZARR_VCD3D", [](nb::handle) { return artifact_type::omeZarrVcd3d; })
+         .def_prop_ro_static("SURFACE_PREDICTION_ZARR", [](nb::handle) { return artifact_type::surfacePredictionZarr; })
+         .def_prop_ro_static("NORMAL_GRIDS", [](nb::handle) { return artifact_type::normalGrids; })
+         .def_prop_ro_static("LASAGNA", [](nb::handle) { return artifact_type::lasagna; })
+diff --git a/vc_reader/tests/cpp/test_native_sources.cpp b/vc_reader/tests/cpp/test_native_sources.cpp
+index cbcb1cf94..70ac4a5b4 100644
+--- a/vc_reader/tests/cpp/test_native_sources.cpp
++++ b/vc_reader/tests/cpp/test_native_sources.cpp
+@@ -154,6 +154,22 @@ void testIndex()
+     rejects([&] { return atResolution(scroll.volumes(), -1); }, "negative resolution");
+ }
+ 
++void testCompressedVolumeImage()
++{
++    const json doc = {{"samples", {{"s", {
++        {"sample", {{"id", "s"}, {"properties", {{"type", "scroll"}}}}},
++        {"volumes", {
++            {"both", {{"id", "both"}, {"properties", {{"pixel_size_um", 8}}}, {"data", {artifact("ome-zarr-vcd3d", "small"), artifact("ome-zarr", "ct")}}}},
++            {"only", {{"id", "only"}, {"properties", {{"pixel_size_um", 8}}}, {"data", {artifact("ome-zarr-vcd3d", "small"), artifact("surface-prediction-zarr-vcd3d", "rep")}}}}}}}}}}};
++    const auto volumes = Catalog(parseOpenDataManifest(doc.dump())).scroll("s").volumes();
++    require(volumes.at("both").source().artifactId == "ct", "the plain store is preferred");
++    const auto image = volumes.at("only").source();
++    require(image.artifactId == "small" && image.role == "image" && !image.derived && image.storage.pyramid, "the compressed store is the image");
++    const auto& registration = std::get<VolumeRegistration>(*image.registration);
++    require(registration.affine && registration.affine->forward == Affine::blockReduced(1), "placed on its base");
++    require(atResolution(volumes, 16).visible().size() == 2, "one candidate per volume");
++}
++
+ void testOverlays()
+ {
+     const auto catalog = fixture();
+@@ -215,6 +231,7 @@ int main()
+         testDescriptors();
+         testSnapshot();
+         testIndex();
++        testCompressedVolumeImage();
+         testOverlays();
+     } catch (const std::exception& e) {
+         std::cerr << e.what() << '\n';
+diff --git a/vc_reader/tests/test_browsing.py b/vc_reader/tests/test_browsing.py
+index 3ae64ec49..977822465 100644
+--- a/vc_reader/tests/test_browsing.py
++++ b/vc_reader/tests/test_browsing.py
+@@ -135,6 +135,16 @@ class BrowsingTests(unittest.TestCase):
+         with self.assertRaises(AmbiguousMatchError):
+             s.labels.ink(label_set='2021')  # distinct targets stay visible
+ 
++    def test_volume_published_only_as_vcd3d_is_its_image(self):
++        volume = lambda name, *data: dict(id=name, properties=dict(pixel_size_um=8), data=list(data))
++        c = Catalog(dict(samples=dict(s=dict(sample=dict(id='s', properties=dict(type='scroll')), volumes=dict(
++            both=volume('both', artifact('ome-zarr-vcd3d', 'small'), artifact('ome-zarr', 'ct')),
++            only=volume('only', artifact('ome-zarr-vcd3d', 'small')))))))
++        volumes = ScrollSource('s', catalog=c).volumes
++        self.assertEqual(volumes['both'].source.artifact_kind, 'ome-zarr')
++        self.assertEqual(volumes['only'].source.artifact_kind, 'ome-zarr-vcd3d')
++        self.assertEqual([(m.volume.id, m.level) for m in volumes.at_resolution(16)], [('both', 1), ('only', 1)])
++
+     def test_resolution_all_matches_stable_and_metadata_only(self):
+         c = catalog()
+         with patch('urllib.request.urlopen', side_effect=AssertionError('network request')):
