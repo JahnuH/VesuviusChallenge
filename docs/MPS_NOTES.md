@@ -94,3 +94,22 @@ float32.
   convolution under autocast.
 - Not covered: long runs, strided single ops, dilation, and other torch versions.
   Rerun the script after changing torch or macOS.
+
+## reader-v3 on this Mac
+
+Measured 2026-12-26: torch 2.16.0, macOS 27.3, villa `54e1f07ad`. Median of six runs
+on four 17×384×384 tiles of real CT (PHerc0841 w00, 9.366 µm). Network time only.
+reader-v3 has 3 Conv3d and 63 Conv2d layers. Errors are in ink probability (0 to 1),
+against float32 on the CPU.
+
+| Device | Convolutions | Precision | ms per tile | Largest error |
+|---|---|---|---|---|
+| CPU | torch | float32 | 620 | – |
+| MPS | torch | float32 (what villa's `infer.py` runs) | 27.6 | < 0.00001 |
+| MPS | torch | fp16 | **18.1** | 0.0008 |
+| MPS | torch | bf16 | 18.4 | 0.0077 |
+| MPS | villa | float32 | 26.6 | < 0.00001 |
+| MPS | villa | fp16 | 23.2 | 0.0008 |
+| MPS | villa | bf16 | 26.2 | 0.0098 |
+
+`infer.py` only uses half precision on CUDA. A full segment has not been timed.

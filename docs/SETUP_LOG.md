@@ -122,3 +122,22 @@ framework doesn't support float64.` Raised by `Percentiles`, `normalize_batch`,
 `torch.autocast('cuda')`. The network itself runs on MPS and matches the CPU.
 
 **Fix:** not started. See `docs/PARIS4_RECON.md`.
+
+## Break 5: the ink tutorial's documented install fails on macOS (2026-12-26)
+
+**Command** (tutorial 5, "Setting up the pipeline"), in `villa/vesuvius` at
+`54e1f07ad`: `uv sync --extra models`, run here with `--frozen`.
+
+```
+error: Failed to build `volume-cartographer`
+  Could not find a package configuration file provided by "Ceres"
+hint: `volume-cartographer` was included because `vesuvius[models]` depends on it
+```
+
+**Cause:** the `models` extra builds volume-cartographer from source, which needs
+native libraries the tutorial does not mention. No environment is installed.
+
+**villa's own workaround is not enough here.** `vesuvius/README.md` suggests
+`--no-install-package volume-cartographer`. That fails on the next package,
+`vc-object-store`: `Could not find a package configuration file provided by
+"OpenCV"`. Ceres and OpenCV were not in the Homebrew list from Break 1.

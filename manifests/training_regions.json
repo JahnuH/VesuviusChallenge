@@ -1,5 +1,34 @@
 {
   "description": "Every volume, segment and coordinate range touched during training. Required for prize audit. Append an entry before each training run; never edit past entries.",
   "reserved_region_rule": "For prize volumes the top z-third is reserved and must never be trained on.",
-  "training_runs": []
+  "training_runs": [],
+  "evaluation_rule": "Evaluation runs train nothing. They are listed so that no region scored here is later trained on by mistake.",
+  "evaluation_runs": [
+    {
+      "date": "2026-12-26",
+      "purpose": "Inference throughput on MPS against CPU; no accuracy is measured",
+      "trains": false,
+      "checkpoints": [
+        "domenicor046/reader-v3 reader-v3.pth"
+      ],
+      "regions": [
+        {
+          "sample": "PHerc0841",
+          "segment": "20260220213127-w00",
+          "surface_volume": "9.366um-1.2m-113keV-volume-20250821151531.zarr",
+          "level": 0,
+          "zyx_start": [
+            0,
+            1024,
+            1024
+          ],
+          "zyx_stop": [
+            28,
+            3072,
+            3072
+          ]
+        }
+      ]
+    }
+  ]
 }

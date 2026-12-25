@@ -57,8 +57,17 @@ only = [(v, u["ome-zarr-vcd3d"]) for v, u in published if set(u) == {"ome-zarr-v
 def read(item):
     v, url = item
     direct = open_zarr(url, level=3)
-    z, y, x = (n // 2 for n in direct.shape)
-    box = np.s_[z : z + 64, y : y + 64, x : x + 64]
+    # The centre can fall in a gap or outside the papyrus, so take the brightest 64-voxel
+    # block near the middle, chosen on the 4x coarser level 5.
+    coarse = open_zarr(url, level=5)
+    start = [n * 3 // 8 // 16 * 16 for n in coarse.shape]
+    mid = coarse[tuple(slice(s, s + max(16, n // 4 // 16 * 16)) for s, n in zip(start, coarse.shape))]
+    if not mid.any():  # nothing in the middle: search the whole level
+        start = [0, 0, 0]
+        mid = coarse[tuple(slice(0, n // 16 * 16) for n in coarse.shape)]
+    blocks = mid.reshape(mid.shape[0] // 16, 16, mid.shape[1] // 16, 16, mid.shape[2] // 16, 16).mean((1, 3, 5))
+    best = np.unravel_index(blocks.argmax(), blocks.shape)
+    box = tuple(slice((s + 16 * k) * 4, (s + 16 * k) * 4 + 64) for s, k in zip(start, best))
     want = direct[box]
     try:
         got = v.level(3).open()[box]
