@@ -108,3 +108,17 @@ benchmarks/cache_contention.cpp:86:33: error: no matching function for call to '
 long long` on macOS) and `size_t` (`unsigned long`). On Linux they are the same
 type. **Workaround:** build only the test targets needed, for example
 `--target test_native_sources`. **Upstream:** not fixed or reported by us.
+
+## Break 4: the Paris 4 ink model's inference engine fails on MPS
+
+**Where:** villa branch `ink-paris4-3d-gambiarra` (`c9ca2dc52`),
+`vesuvius/src/vesuvius/ink_detection/paris4_3d_gambiarra/volume.py`, torch 2.16.0.
+
+**Error:** `TypeError: Cannot convert a MPS Tensor to float64 dtype as the MPS
+framework doesn't support float64.` Raised by `Percentiles`, `normalize_batch`,
+`encode` and the float64 blending accumulators.
+
+**Cause:** MPS has no float64. `student.py` also hard-codes `.cuda()` and
+`torch.autocast('cuda')`. The network itself runs on MPS and matches the CPU.
+
+**Fix:** not started. See `docs/PARIS4_RECON.md`.
