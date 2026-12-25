@@ -113,3 +113,19 @@ against float32 on the CPU.
 | MPS | villa | bf16 | 26.2 | 0.0098 |
 
 `infer.py` only uses half precision on CUDA. A full segment has not been timed.
+
+## Fine-tuning ink_9um on this Mac
+
+Measured 2026-12-26: torch 2.16.0, villa `54e1f07ad`, `hybrid_3d2d-seed43` step 75000,
+batch 64 of 17×128×128, SGD. Random input and labels: this times the step only, and
+nothing was learned from scroll data. Median of seven steps, forward, backward and update.
+
+| Convolutions | Precision | s per step | 2,500 steps | GPU memory |
+|---|---|---|---|---|
+| torch | float32 | 4.57 | 191 min | 18 GB |
+| torch | bf16 | 4.23 | 176 min | 20 GB |
+| villa | float32 | 1.45 | 60 min | 26 GB |
+| villa | bf16 | **1.29** | **54 min** | 27 GB |
+
+**Use villa's convolutions for training and torch's for reader-v3 inference.** Data
+loading is not included.

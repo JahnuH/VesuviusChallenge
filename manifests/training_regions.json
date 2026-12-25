@@ -29,6 +29,24 @@
           ]
         }
       ]
+    },
+    {
+      "date": "2026-12-26",
+      "purpose": "Pilot comparing two reconstructions of one scan. Surface rendered, then dropped before any model was run",
+      "trains": false,
+      "checkpoints": [],
+      "regions": [
+        {
+          "sample": "PHerc1447",
+          "segment": "w058 (YoussefMoNader/ink-8um-pherc1447-surfaces)",
+          "volumes": [
+            "20250521151220",
+            "20261223155235"
+          ],
+          "level": 0,
+          "region": "labelled part of the surface, inside its certainty mask"
+        }
+      ]
     }
   ]
 }
