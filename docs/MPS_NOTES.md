@@ -62,5 +62,35 @@ Measured on torch 2.16.0, float32, median ms, output difference at most 2e-06:
   k2 s2 upsampling to k4 s2.
 - Autocast returns float32 from transposed convolutions and norms.
 
-Only output values were compared for the replacement, not gradients. Single ops
-were timed, not a whole U-Net. Memory headroom has not been measured.
+Gradients match too, see below. Single ops were timed, not a whole U-Net.
+Memory headroom has not been measured.
+
+## Gradient parity of villa's replacement
+
+**No divergence found.** Measured 2026-12-26 on torch 2.16.0, macOS 27.3, villa
+`54e1f07ad`, with `scripts/mps_grad_parity.py`. Each cell is the relative L2
+error against a float64 CPU reference, torch's MPS version / villa's version,
+float32.
+
+| Op | Output | Input grad | Weight grad | Bias grad |
+|---|---|---|---|---|
+| conv3d 32→32, k3, 128³ | 5e-07 / 2e-07 | 5e-07 / 2e-07 | 3e-05 / 2e-06 | 2e-07 / 2e-07 |
+| conv3d 256→256, k3, 32³ | 1e-06 / 5e-07 | 1e-06 / 5e-07 | 3e-06 / 1e-06 | 1e-07 / 1e-07 |
+| conv3d 32→32, k3, 16-plane slab | 5e-07 / 2e-07 | 5e-07 / 2e-07 | 3e-05 / 2e-06 | 4e-07 / 4e-07 |
+| conv_transpose3d 64→32, k2 s2 | 1e-07 / 1e-07 | 3e-07 / 3e-07 | 9e-06 / 6e-07 | 2e-07 / 2e-07 |
+| conv_transpose3d 64→32, k4 s2 p1 | 4e-07 / not replaced | 8e-07 / – | 9e-06 / – | 2e-07 / – |
+| grouped conv3d 32→32, k3, groups=8 | 2e-07 / 1e-07 | 2e-07 / 1e-07 | 3e-05 / 2e-06 | 2e-07 / 2e-07 |
+| depthwise conv3d 32, k3 | 1e-07 / 7e-08 | 9e-08 / 7e-08 | 3e-05 / 4e-07 | 2e-07 / 2e-07 |
+| depthwise conv3d 32, k7, 64³ | 3e-07 / 1e-07 | 3e-07 / 1e-07 | 9e-06 / 4e-07 | 1e-07 / 1e-07 |
+
+- **villa's gradients are as close to the reference as torch's, or closer.** The
+  worst float32 error is 1.6e-06.
+- **A small U-Net trains identically.** With 13 layers replaced, on a 64³ input,
+  12 SGD steps gave the same losses to five decimals as float64 on the CPU and
+  as torch's own MPS convolutions.
+- **Autocast differs in one place.** torch keeps transposed convolutions in
+  float32, and villa's version runs them in half precision. Its error there rises
+  from about 1e-07 to 4e-04 (fp16) or 3e-03 (bf16), the same as every other
+  convolution under autocast.
+- Not covered: long runs, strided single ops, dilation, and other torch versions.
+  Rerun the script after changing torch or macOS.
