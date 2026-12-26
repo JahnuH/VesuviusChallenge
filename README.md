@@ -35,7 +35,7 @@ before and after are in
 | [`scripts/mps_op_probe.py`](scripts/mps_op_probe.py) | Checks which 3D operations run natively on an Apple GPU |
 | [`scripts/mps_grad_parity.py`](scripts/mps_grad_parity.py) | Compares gradients of villa's Apple GPU convolutions with torch's |
 | [`manifests/training_regions.json`](manifests/training_regions.json) | Every scroll region used for training or scoring |
-| [`studies/reader-v5-tuning/`](studies/reader-v5-tuning/PLAN.md) | Plan for the same test on Reader V5, in progress |
+| [`studies/reader-v5-tuning/`](studies/reader-v5-tuning/) | The same test on Reader V5: no useful gain |
 
 ## Setup
 
