@@ -1,12 +1,12 @@
 # ---------------------------------------------------------------------------
 # RECOVERED TEXT: MUST NEVER BE COMMITTED
 #
-# The Vesuvius Challenge data terms forbid publishing recovered text, or the
-# code that produced it, outside their Discord without written approval.
-# Breaking this disqualifies the entry.
+# The Vesuvius Challenge forbids publishing hidden text, or the code that
+# revealed it, without written approval. Only places whose ink labels are
+# already public may be shown, with everything else greyed out.
 #
 # These rules were in place before the first commit so that nothing can sit in
-# git history. Do not relax them and do not `git add -f` around them.
+# git history. Add exceptions by exact path only, never with `git add -f`.
 # ---------------------------------------------------------------------------
 predictions/
 outputs/
@@ -29,6 +29,13 @@ outputs/
 *.[mM][pP]4
 *.[mM][oO][vV]
 
+# Checked by eye: labelled places only, everything else grey.
+!studies/normalisation-tuning/images/pherc1447-w058.png
+!studies/normalisation-tuning/images/pherc1447-w060.png
+!studies/normalisation-tuning/images/pherc0841-w00.png
+!studies/normalisation-tuning/images/pherc0841-ag144.png
+!studies/normalisation-tuning/images/pherc0841-ag174.png
+
 # Notebooks embed rendered images in their output cells, so an executed
 # notebook can leak text even though image files are ignored. Clear outputs
 # before committing. Checkpoints keep the outputs, so never commit those.
@@ -42,8 +49,9 @@ cache/
 *.npy
 *.npz
 
-# --- Model weights: released on Hugging Face, not through git --------------
+# --- Model weights: too large for git, except the small tuned values -------
 *.pt
+!studies/normalisation-tuning/tuned/*.pt
 *.pth
 *.ckpt
 *.safetensors

@@ -5,7 +5,7 @@
     {
       "date": "2026-12-26",
       "status": "finished 2026-12-26, 17 runs on this fold",
-      "plan": "docs/JANUARY_STUDY_PLAN.md",
+      "plan": "studies/normalisation-tuning/PLAN.md",
       "start_checkpoint": "scrollprize/ink_9um hybrid_3d2d seed42 step-075000",
       "fold": "A",
       "trained_on": [
@@ -40,7 +40,7 @@
     {
       "date": "2026-12-26",
       "status": "finished 2026-12-26, 17 runs on this fold",
-      "plan": "docs/JANUARY_STUDY_PLAN.md",
+      "plan": "studies/normalisation-tuning/PLAN.md",
       "start_checkpoint": "scrollprize/ink_9um hybrid_3d2d seed42 step-075000",
       "fold": "B",
       "trained_on": [
@@ -75,7 +75,7 @@
     {
       "date": "2026-12-26",
       "status": "finished 2026-12-26, 17 runs on this fold",
-      "plan": "docs/JANUARY_STUDY_PLAN.md",
+      "plan": "studies/normalisation-tuning/PLAN.md",
       "start_checkpoint": "scrollprize/ink_9um hybrid_3d2d seed42 step-075000",
       "fold": "C",
       "trained_on": [
@@ -113,7 +113,7 @@
     {
       "date": "2026-12-26",
       "status": "finished 2026-12-26, 17 runs on this fold",
-      "plan": "docs/JANUARY_STUDY_PLAN.md",
+      "plan": "studies/normalisation-tuning/PLAN.md",
       "start_checkpoint": "scrollprize/ink_9um hybrid_3d2d seed42 step-075000",
       "fold": "D",
       "trained_on": [
@@ -151,7 +151,7 @@
     {
       "date": "2026-12-26",
       "status": "logged before the first run",
-      "plan": "docs/READER_V5_PLAN.md",
+      "plan": "studies/reader-v5-tuning/PLAN.md",
       "start_checkpoint": "domenicor046/reader-v5 reader-v5.pt, and scrollprize/ink_9um hybrid_3d2d seed42 step-075000 for the fairness check",
       "fold": "A",
       "trained_on": [
@@ -186,7 +186,7 @@
     {
       "date": "2026-12-26",
       "status": "logged before the first run",
-      "plan": "docs/READER_V5_PLAN.md",
+      "plan": "studies/reader-v5-tuning/PLAN.md",
       "start_checkpoint": "domenicor046/reader-v5 reader-v5.pt, and scrollprize/ink_9um hybrid_3d2d seed42 step-075000 for the fairness check",
       "fold": "B",
       "trained_on": [
@@ -221,7 +221,7 @@
     {
       "date": "2026-12-26",
       "status": "logged before the first run",
-      "plan": "docs/READER_V5_PLAN.md",
+      "plan": "studies/reader-v5-tuning/PLAN.md",
       "start_checkpoint": "domenicor046/reader-v5 reader-v5.pt, and scrollprize/ink_9um hybrid_3d2d seed42 step-075000 for the fairness check",
       "fold": "C",
       "trained_on": [
@@ -259,7 +259,7 @@
     {
       "date": "2026-12-26",
       "status": "logged before the first run",
-      "plan": "docs/READER_V5_PLAN.md",
+      "plan": "studies/reader-v5-tuning/PLAN.md",
       "start_checkpoint": "domenicor046/reader-v5 reader-v5.pt, and scrollprize/ink_9um hybrid_3d2d seed42 step-075000 for the fairness check",
       "fold": "D",
       "trained_on": [
@@ -343,7 +343,7 @@
     },
     {
       "date": "2026-12-26",
-      "purpose": "Starting AUC of the released model for the January study",
+      "purpose": "Starting AUC of the released model for the normalisation-tuning study",
       "trains": false,
       "checkpoints": [
         "scrollprize/ink_9um hybrid_3d2d seed42 step-075000"
@@ -404,7 +404,7 @@
     },
     {
       "date": "2026-12-26",
-      "purpose": "Reader V5 untouched, compared with the January study versions",
+      "purpose": "Reader V5 untouched, compared with the normalisation-tuning versions",
       "trains": false,
       "checkpoints": [
         "domenicor046/reader-v5 reader-v5.pt"

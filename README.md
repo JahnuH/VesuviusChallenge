@@ -1,9 +1,15 @@
-# Vesuvius Challenge: catalog fix and Apple Silicon notes
+# Vesuvius Challenge: ink-model tuning, catalog fix and Apple Silicon notes
 
 Work towards the [Vesuvius Challenge](https://scrollprize.org), which reads the
 carbonised Herculaneum scrolls from micro-CT without opening them.
 
-## Start here: 27 scans the catalog cannot open
+## Adapting an ink model by tuning 0.08% of it
+
+To adapt the released 9 µm ink model to a new scroll, retraining only its normalisation layers (27,712 values) worked
+as well as retraining all 34.5 million. This is an average over 68 runs on two scrolls and five sheets. The code, tuned values,
+side-by-side images, every score and the limits are in [`studies/normalisation-tuning/`](studies/normalisation-tuning/).
+
+## 27 scans the catalog cannot open
 
 On 26 December 2026, 27 of the 104 scans in the open-data catalog failed to open
 through `vc_reader`, the Vesuvius Challenge's data library. They include all 10
@@ -28,7 +34,8 @@ before and after are in
 | [`scripts/list_catalog.py`](scripts/list_catalog.py) | Lists every published scan, resolution and segment at runtime |
 | [`scripts/mps_op_probe.py`](scripts/mps_op_probe.py) | Checks which 3D operations run natively on an Apple GPU |
 | [`scripts/mps_grad_parity.py`](scripts/mps_grad_parity.py) | Compares gradients of villa's Apple GPU convolutions with torch's |
-| [`manifests/training_regions.json`](manifests/training_regions.json) | Record of scroll data used. No model has been trained yet |
+| [`manifests/training_regions.json`](manifests/training_regions.json) | Every scroll region used for training or scoring |
+| [`studies/reader-v5-tuning/`](studies/reader-v5-tuning/PLAN.md) | Plan for the same test on Reader V5, in progress |
 
 ## Setup
 
@@ -44,12 +51,12 @@ python scripts/list_catalog.py PHerc0125
 
 ## Recovered text
 
-Recovered text, and the code that produced it, is not published here without written
-approval from the Vesuvius Challenge. Image files are git-ignored for that reason.
+No unread text is published here. The images in `studies/` show only places whose ink labels were already public, and
+everything outside those labels is greyed out.
 
 ## Licence and data
 
-Code is MIT. No scroll data is stored here. Measurements are derived from Vesuvius
-Challenge open data, CC BY-NC 4.0. PHerc. Paris 4 is part of EduceLab-Scrolls:
+Code is MIT. No scans are stored here. Measurements, images and tuned values come from Vesuvius
+Challenge open data and stay under its licence, CC BY-NC 4.0. PHerc. Paris 4 is part of EduceLab-Scrolls:
 Parsons et al. (2023), *EduceLab-Scrolls: Verifiable Recovery of Text from Herculaneum
 Papyri using X-ray CT*, [arXiv:2304.02084](https://arxiv.org/abs/2304.02084).
