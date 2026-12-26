@@ -1,7 +1,154 @@
 {
   "description": "Every volume, segment and coordinate range touched during training. Required for prize audit. Append an entry before each training run; never edit past entries.",
   "reserved_region_rule": "For prize volumes the top z-third is reserved and must never be trained on.",
-  "training_runs": [],
+  "training_runs": [
+    {
+      "date": "2026-12-26",
+      "status": "logged before the first run",
+      "plan": "docs/JANUARY_STUDY_PLAN.md",
+      "start_checkpoint": "scrollprize/ink_9um hybrid_3d2d seed42 step-075000",
+      "fold": "A",
+      "trained_on": [
+        {
+          "sample": "PHerc1447",
+          "segment": "w058 (YoussefMoNader/ink-8um-pherc1447-surfaces)",
+          "volume": "20250521151220-8.640um-1.2m-116keV-masked.zarr",
+          "level": 0,
+          "region": "pixels inside labels/mask.png",
+          "volume_z_range": [
+            13104,
+            14488
+          ],
+          "reserved_from_z": 16198
+        }
+      ],
+      "scored_on": [
+        {
+          "sample": "PHerc1447",
+          "segment": "w060 (YoussefMoNader/ink-8um-pherc1447-surfaces)",
+          "volume": "20250521151220-8.640um-1.2m-116keV-masked.zarr",
+          "level": 0,
+          "region": "pixels inside labels/mask.png",
+          "volume_z_range": [
+            11103,
+            14095
+          ],
+          "reserved_from_z": 16198
+        }
+      ]
+    },
+    {
+      "date": "2026-12-26",
+      "status": "logged before the first run",
+      "plan": "docs/JANUARY_STUDY_PLAN.md",
+      "start_checkpoint": "scrollprize/ink_9um hybrid_3d2d seed42 step-075000",
+      "fold": "B",
+      "trained_on": [
+        {
+          "sample": "PHerc1447",
+          "segment": "w060 (YoussefMoNader/ink-8um-pherc1447-surfaces)",
+          "volume": "20250521151220-8.640um-1.2m-116keV-masked.zarr",
+          "level": 0,
+          "region": "pixels inside labels/mask.png",
+          "volume_z_range": [
+            11103,
+            14095
+          ],
+          "reserved_from_z": 16198
+        }
+      ],
+      "scored_on": [
+        {
+          "sample": "PHerc1447",
+          "segment": "w058 (YoussefMoNader/ink-8um-pherc1447-surfaces)",
+          "volume": "20250521151220-8.640um-1.2m-116keV-masked.zarr",
+          "level": 0,
+          "region": "pixels inside labels/mask.png",
+          "volume_z_range": [
+            13104,
+            14488
+          ],
+          "reserved_from_z": 16198
+        }
+      ]
+    },
+    {
+      "date": "2026-12-26",
+      "status": "logged before the first run",
+      "plan": "docs/JANUARY_STUDY_PLAN.md",
+      "start_checkpoint": "scrollprize/ink_9um hybrid_3d2d seed42 step-075000",
+      "fold": "C",
+      "trained_on": [
+        {
+          "sample": "PHerc0841",
+          "segment": "20260220213127-w00",
+          "surface_volume": "9.366um-1.2m-113keV-volume-20250821151531.zarr",
+          "level": 0,
+          "region": "pixels inside ink-labels/2.403um-volume-20260319124803/20260918/supervision.zarr",
+          "reserved_from_z": null,
+          "note": "Not a prize volume"
+        },
+        {
+          "sample": "PHerc0841",
+          "segment": "20260220214732-auto_grown_20260220144552896",
+          "surface_volume": "9.366um-1.2m-113keV-volume-20250821151531.zarr",
+          "level": 0,
+          "region": "pixels inside ink-labels/2.403um-volume-20260319124803/20260918/supervision.zarr",
+          "reserved_from_z": null,
+          "note": "Not a prize volume"
+        }
+      ],
+      "scored_on": [
+        {
+          "sample": "PHerc0841",
+          "segment": "20260221022814-auto_grown_20260220174252405",
+          "surface_volume": "9.366um-1.2m-113keV-volume-20250821151531.zarr",
+          "level": 0,
+          "region": "pixels inside ink-labels/2.403um-volume-20260319124803/20260918/supervision.zarr",
+          "reserved_from_z": null,
+          "note": "Not a prize volume"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-26",
+      "status": "logged before the first run",
+      "plan": "docs/JANUARY_STUDY_PLAN.md",
+      "start_checkpoint": "scrollprize/ink_9um hybrid_3d2d seed42 step-075000",
+      "fold": "D",
+      "trained_on": [
+        {
+          "sample": "PHerc0841",
+          "segment": "20260221022814-auto_grown_20260220174252405",
+          "surface_volume": "9.366um-1.2m-113keV-volume-20250821151531.zarr",
+          "level": 0,
+          "region": "pixels inside ink-labels/2.403um-volume-20260319124803/20260918/supervision.zarr",
+          "reserved_from_z": null,
+          "note": "Not a prize volume"
+        }
+      ],
+      "scored_on": [
+        {
+          "sample": "PHerc0841",
+          "segment": "20260220213127-w00",
+          "surface_volume": "9.366um-1.2m-113keV-volume-20250821151531.zarr",
+          "level": 0,
+          "region": "pixels inside ink-labels/2.403um-volume-20260319124803/20260918/supervision.zarr",
+          "reserved_from_z": null,
+          "note": "Not a prize volume"
+        },
+        {
+          "sample": "PHerc0841",
+          "segment": "20260220214732-auto_grown_20260220144552896",
+          "surface_volume": "9.366um-1.2m-113keV-volume-20250821151531.zarr",
+          "level": 0,
+          "region": "pixels inside ink-labels/2.403um-volume-20260319124803/20260918/supervision.zarr",
+          "reserved_from_z": null,
+          "note": "Not a prize volume"
+        }
+      ]
+    }
+  ],
   "evaluation_rule": "Evaluation runs train nothing. They are listed so that no region scored here is later trained on by mistake.",
   "evaluation_runs": [
     {
@@ -45,6 +192,67 @@
           ],
           "level": 0,
           "region": "labelled part of the surface, inside its certainty mask"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-26",
+      "purpose": "Starting AUC of the released model for the January study",
+      "trains": false,
+      "checkpoints": [
+        "scrollprize/ink_9um hybrid_3d2d seed42 step-075000"
+      ],
+      "regions": [
+        {
+          "sample": "PHerc1447",
+          "segment": "w058 (YoussefMoNader/ink-8um-pherc1447-surfaces)",
+          "volume": "20250521151220-8.640um-1.2m-116keV-masked.zarr",
+          "level": 0,
+          "region": "pixels inside labels/mask.png",
+          "volume_z_range": [
+            13104,
+            14488
+          ],
+          "reserved_from_z": 16198
+        },
+        {
+          "sample": "PHerc1447",
+          "segment": "w060 (YoussefMoNader/ink-8um-pherc1447-surfaces)",
+          "volume": "20250521151220-8.640um-1.2m-116keV-masked.zarr",
+          "level": 0,
+          "region": "pixels inside labels/mask.png",
+          "volume_z_range": [
+            11103,
+            14095
+          ],
+          "reserved_from_z": 16198
+        },
+        {
+          "sample": "PHerc0841",
+          "segment": "20260220213127-w00",
+          "surface_volume": "9.366um-1.2m-113keV-volume-20250821151531.zarr",
+          "level": 0,
+          "region": "pixels inside ink-labels/2.403um-volume-20260319124803/20260918/supervision.zarr",
+          "reserved_from_z": null,
+          "note": "Not a prize volume"
+        },
+        {
+          "sample": "PHerc0841",
+          "segment": "20260220214732-auto_grown_20260220144552896",
+          "surface_volume": "9.366um-1.2m-113keV-volume-20250821151531.zarr",
+          "level": 0,
+          "region": "pixels inside ink-labels/2.403um-volume-20260319124803/20260918/supervision.zarr",
+          "reserved_from_z": null,
+          "note": "Not a prize volume"
+        },
+        {
+          "sample": "PHerc0841",
+          "segment": "20260221022814-auto_grown_20260220174252405",
+          "surface_volume": "9.366um-1.2m-113keV-volume-20250821151531.zarr",
+          "level": 0,
+          "region": "pixels inside ink-labels/2.403um-volume-20260319124803/20260918/supervision.zarr",
+          "reserved_from_z": null,
+          "note": "Not a prize volume"
         }
       ]
     }
